@@ -3,11 +3,11 @@ function programAntri(nama, time) {
   return new Promise((resolve, reject) => {
     const success = true;
     if (typeof nama !== "string") {
-      reject("nama yang anda masukkan bukan string");
+      return reject("nama yang anda masukkan bukan string");
     }
 
     if (!success) {
-      reject("gagal menjalankan antrian");
+      return reject("gagal menjalankan antrian");
     }
 
     setTimeout(() => {
@@ -16,18 +16,18 @@ function programAntri(nama, time) {
   });
 }
 
-//promise then and catch
-// programAntri("John", 1500)
-//   .then((data) => {
-//     console.log(data);
-//     return programAntri("Ed", 2000);
-//   })
-//   .then((data) => {
-//     console.log(data);
-//     return programAntri("jane", 500);
-//   })
-//   .then((data) => console.log(data))
-//   .catch((err) => console.log(err));
+// promise then and catch
+programAntri("John", 1500)
+  .then((data) => {
+    console.log(data);
+    return programAntri("Ed", 2000);
+  })
+  .then((data) => {
+    console.log(data);
+    return programAntri("jane", 500);
+  })
+  .then((data) => console.log(data))
+  .catch((err) => console.log(err));
 
 //async await
 async function runProgram() {
@@ -45,4 +45,4 @@ async function runProgram() {
   }
 }
 
-runProgram();
+// runProgram();
