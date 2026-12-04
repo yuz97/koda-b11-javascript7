@@ -1,8 +1,13 @@
 // Promise then and catch
 function programAntri(nama, time) {
   return new Promise((resolve, reject) => {
+    const success = true;
     if (typeof nama !== "string") {
       reject("nama yang anda masukkan bukan string");
+    }
+
+    if (!success) {
+      reject("gagal menjalankan antrian");
     }
 
     setTimeout(() => {
