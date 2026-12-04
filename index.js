@@ -6,13 +6,19 @@ function programAntri(nama, time) {
     }
 
     setTimeout(() => {
-      console.log(nama);
       resolve(nama);
     }, time);
   });
 }
 
 programAntri("John", 1500)
-  .then(() => programAntri("Ed", 2000))
-  .then(() => programAntri("jane", 500))
+  .then((data) => {
+    console.log(data);
+    return programAntri("Ed", 2000);
+  })
+  .then((data) => {
+    console.log(data);
+    return programAntri("jane", 500);
+  })
+  .then((data) => console.log(data))
   .catch((err) => console.log(err));
